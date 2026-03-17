@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Comp Gov - Mexican Government Structure</title>
+<style>
+  :root {
+    --green: #006847;
+    --white: #fff;
+    --red: #CE1126;
+    --dark: #1a1a2e;
+    --card-bg: #16213e;
+    --accent: #0f3460;
+    --text: #e0e0e0;
+    --gold: #d4a843;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── Flag Banner ── */
+  .flag-banner {
+    height: 6px;
+    display: flex;
+  }
+  .flag-banner span { flex: 1; }
+  .flag-banner .fg { background: var(--green); }
+  .flag-banner .fw { background: var(--white); }
+  .flag-banner .fr { background: var(--red); }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--dark), var(--accent));
+    border-bottom: 3px solid var(--green);
+  }
+  header h1 {
+    font-size: 2.2rem;
+    color: var(--white);
+    margin-bottom: .3rem;
+  }
+  header h1 span { color: var(--green); }
+  header p { color: #aaa; font-size: 1rem; }
+  .subtitle-flag {
+    display: inline-flex; gap: 6px; margin-top: .5rem;
+  }
+  .subtitle-flag span {
+    width: 28px; height: 4px; border-radius: 2px;
+  }
+
+  /* ── Navigation Tabs ── */
+  .tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    padding: 1rem;
+    background: var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--green);
+  }
+  .tab-btn {
+    padding: .55rem 1.1rem;
+    border: 1px solid #334;
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+    cursor: pointer;
+    font-size: .9rem;
+    transition: all .25s;
+  }
+  .tab-btn:hover { border-color: var(--green); color: var(--white); }
+  .tab-btn.active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+    font-weight: 600;
+  }
+
+  /* ── Sections ── */
+  .tab-content { display: none; padding: 1.5rem; max-width: 1100px; margin: auto; }
+  .tab-content.active { display: block; animation: fadeIn .35s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h2 {
+    font-size: 1.6rem;
+    color: var(--green);
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--red);
+    padding-left: .75rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin: 1rem 0 .5rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #253;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .card:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(0,104,71,.25);
+  }
+  .card-title {
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: .4rem;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── Key Term Badges ── */
+  .term {
+    display: inline-block;
+    background: rgba(0,104,71,.2);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: help;
+    position: relative;
+  }
+  .term:hover { background: rgba(0,104,71,.4); }
+
+  /* ── Tooltip ── */
+  .tooltip-wrap { position: relative; display: inline-block; }
+  .tooltip-wrap .tip {
+    display: none;
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: #eee;
+    padding: .6rem .8rem;
+    border-radius: 6px;
+    font-size: .82rem;
+    width: 240px;
+    text-align: center;
+    border: 1px solid var(--green);
+    z-index: 200;
+    line-height: 1.4;
+  }
+  .tooltip-wrap:hover .tip { display: block; }
+
+  /* ── Accordion ── */
+  .accordion { margin-bottom: .6rem; }
+  .acc-header {
+    width: 100%;
+    text-align: left;
+    background: var(--card-bg);
+    border: 1px solid #334;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all .2s;
+  }
+  .acc-header:hover { border-color: var(--green); }
+  .acc-header.open { border-radius: 8px 8px 0 0; border-color: var(--green); background: rgba(0,104,71,.15); }
+  .acc-header .arrow { transition: transform .3s; }
+  .acc-header.open .arrow { transform: rotate(180deg); }
+  .acc-body {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--green);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 1rem;
+    animation: fadeIn .3s;
+  }
+  .acc-body.open { display: block; }
+
+  /* ── Org Chart ── */
+  .org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 1rem 0;
+  }
+  .org-node {
+    background: var(--card-bg);
+    border: 2px solid var(--green);
+    border-radius: 10px;
+    padding: .8rem 1.5rem;
+    text-align: center;
+    min-width: 200px;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+  }
+  .org-node:hover {
+    background: rgba(0,104,71,.2);
+    box-shadow: 0 0 16px rgba(0,104,71,.35);
+    transform: scale(1.03);
+  }
+  .org-node.exec { border-color: var(--green); }
+  .org-node.legis { border-color: var(--gold); }
+  .org-node.jud { border-color: var(--red); }
+  .org-node .node-title { font-weight: 700; color: var(--white); font-size: 1rem; }
+  .org-node .node-sub { font-size: .82rem; color: #aaa; }
+  .org-connector {
+    width: 2px; height: 28px;
+    background: var(--green);
+  }
+  .org-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .org-row::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 25%;
+    right: 25%;
+    height: 2px;
+    background: var(--green);
+  }
+  .org-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .org-branch .org-connector-up {
+    width: 2px; height: 14px; background: var(--green);
+  }
+
+  /* ── Quiz ── */
+  .quiz-q {
+    background: var(--card-bg);
+    border: 1px solid #334;
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-q p { font-weight: 600; color: var(--white); margin-bottom: .75rem; }
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--accent);
+    border: 1px solid #445;
+    border-radius: 6px;
+    padding: .55rem .9rem;
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: .4rem;
+    transition: all .2s;
+    font-size: .92rem;
+  }
+  .quiz-option:hover { border-color: var(--green); }
+  .quiz-option.correct {
+    background: rgba(0,104,71,.35);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .quiz-option.wrong {
+    background: rgba(206,17,38,.25);
+    border-color: var(--red);
+    color: #f99;
+  }
+  .quiz-option:disabled { cursor: default; opacity: .85; }
+  .quiz-explanation {
+    display: none;
+    margin-top: .6rem;
+    padding: .6rem;
+    border-radius: 6px;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+  .quiz-explanation.show { display: block; }
+  .quiz-explanation.right { background: rgba(0,104,71,.15); border: 1px solid var(--green); }
+  .quiz-explanation.wrong-exp { background: rgba(206,17,38,.12); border: 1px solid var(--red); }
+
+  .score-bar {
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .reset-btn {
+    display: block;
+    margin: 1rem auto;
+    padding: .6rem 2rem;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: #008055; }
+
+  /* ── Comparison Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  th, td {
+    padding: .6rem .8rem;
+    border: 1px solid #334;
+    text-align: left;
+    font-size: .9rem;
+  }
+  th { background: var(--accent); color: var(--green); font-weight: 700; }
+  tr:nth-child(even) { background: rgba(15,52,96,.3); }
+
+  /* ── Flashcard ── */
+  .flashcard-container {
+    perspective: 800px;
+    width: 100%;
+    max-width: 480px;
+    height: 260px;
+    margin: 1rem auto;
+    cursor: pointer;
+  }
+  .flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .5s;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flash-front, .flash-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .flash-front {
+    background: var(--card-bg);
+    border: 2px solid var(--green);
+  }
+  .flash-front .flash-label { color: var(--green); font-size: .8rem; margin-bottom: .5rem; }
+  .flash-front .flash-term { color: var(--white); font-size: 1.4rem; font-weight: 700; }
+  .flash-back {
+    background: var(--accent);
+    border: 2px solid var(--gold);
+    transform: rotateY(180deg);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .flash-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: .5rem;
+  }
+  .flash-nav button {
+    padding: .45rem 1.2rem;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+    cursor: pointer;
+    font-size: .9rem;
+  }
+  .flash-nav button:hover { background: var(--green); color: var(--white); }
+  .flash-counter { text-align: center; color: #888; font-size: .85rem; margin-top: .3rem; }
+
+  /* ── Info Popup ── */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 500;
+    justify-content: center;
+    align-items: center;
+  }
+  .overlay.show { display: flex; }
+  .popup {
+    background: var(--card-bg);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 520px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .popup-close {
+    position: absolute;
+    top: .6rem;
+    right: .8rem;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .popup-close:hover { color: var(--red); }
+  .popup h3 { color: var(--green); margin-bottom: .5rem; }
+
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: .3rem; }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #666;
+    font-size: .8rem;
+    border-top: 1px solid #253;
+    margin-top: 2rem;
+  }
+
+  /* ── Power Structure Diagram ── */
+  .structure-svg {
+    width: 100%;
+    max-width: 1000px;
+    margin: 1rem auto;
+    display: block;
+  }
+  .struct-box {
+    cursor: default;
+    transition: filter .2s;
+  }
+  .struct-box:hover {
+    filter: brightness(1.3);
+  }
+  .struct-label {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    fill: #fff;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .struct-sublabel {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    fill: #aaa;
+    text-anchor: middle;
+    font-size: 11px;
+    pointer-events: none;
+  }
+  .struct-line {
+    stroke: #006847;
+    stroke-width: 2;
+  }
+  .struct-line-gold {
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+  }
+  .struct-legend {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    fill: #888;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<div class="flag-banner"><span class="fg"></span><span class="fw"></span><span class="fr"></span></div>
+
+<header>
+  <h1>The <span>Mexican</span> Government</h1>
+  <p>AP Comparative Government &amp; Politics</p>
+  <div class="subtitle-flag">
+    <span style="background:var(--green)"></span>
+    <span style="background:var(--white)"></span>
+    <span style="background:var(--red)"></span>
+  </div>
+</header>
+
+<!-- Tabs -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <button class="tab-btn" data-tab="executive">Executive</button>
+  <button class="tab-btn" data-tab="legislative">Legislative</button>
+  <button class="tab-btn" data-tab="judiciary">Judiciary</button>
+  <button class="tab-btn" data-tab="parties">Parties &amp; Elections</button>
+  <button class="tab-btn" data-tab="concepts">Key Concepts</button>
+  <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  <button class="tab-btn" data-tab="quiz">Quiz</button>
+  <button class="tab-btn" data-tab="structure">Power Structure</button>
+</nav>
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<section class="tab-content active" id="overview">
+  <h2>Government at a Glance</h2>
+  <div class="card">
+    <p>Mexico is officially the <strong>United Mexican States</strong> (<em>Estados Unidos Mexicanos</em>). It operates as a <strong>federal presidential republic</strong> under the <strong>Constitution of 1917</strong>, one of the most important outcomes of the Mexican Revolution. The government is divided into three branches modeled loosely on the U.S. system, but with critical differences shaped by decades of single-party dominance and ongoing democratic reform.</p>
+  </div>
+
+  <!-- Org Chart -->
+  <h3>Structure Chart <span style="font-weight:400;font-size:.85rem;color:#888;">(click any box for details)</span></h3>
+  <div class="org-chart">
+    <div class="org-node exec" onclick="showPopup('constitution')">
+      <div class="node-title">Constitution of 1917</div>
+      <div class="node-sub">Supreme law &middot; Post-revolution</div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-row">
+      <div class="org-branch">
+        <div class="org-connector-up"></div>
+        <div class="org-node exec" onclick="showPopup('exec')">
+          <div class="node-title">Executive</div>
+          <div class="node-sub">President &middot; Cabinet</div>
+        </div>
+      </div>
+      <div class="org-branch">
+        <div class="org-connector-up"></div>
+        <div class="org-node legis" onclick="showPopup('legis')">
+          <div class="node-title">Legislative</div>
+          <div class="node-sub">Bicameral Congress</div>
+        </div>
+      </div>
+      <div class="org-branch">
+        <div class="org-connector-up"></div>
+        <div class="org-node jud" onclick="showPopup('jud')">
+          <div class="node-title">Judiciary</div>
+          <div class="node-sub">Supreme Court &middot; Electoral Tribunal</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+    <div class="org-row" style="gap:1rem;">
+      <div class="org-branch">
+        <div class="org-connector-up"></div>
+        <div class="org-node" style="border-color:#888;min-width:150px" onclick="showPopup('states')">
+          <div class="node-title">31 States + CDMX</div>
+          <div class="node-sub">Federal system</div>
+        </div>
+      </div>
+      <div class="org-branch">
+        <div class="org-connector-up"></div>
+        <div class="org-node" style="border-color:#888;min-width:150px" onclick="showPopup('ine')">
+          <div class="node-title">INE</div>
+          <div class="node-sub">Electoral authority</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Quick Facts</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Type of State</div>
+      Federal Presidential Republic
+    </div>
+    <div class="card">
+      <div class="card-title">Constitution</div>
+      1917 (post-revolution)
+    </div>
+    <div class="card">
+      <div class="card-title">Head of State &amp; Gov</div>
+      President (same person)
+    </div>
+    <div class="card">
+      <div class="card-title">Legislature</div>
+      Bicameral: Senate + Chamber of Deputies
+    </div>
+    <div class="card">
+      <div class="card-title">Term Length</div>
+      <span class="tooltip-wrap"><span class="term">Sexenio</span><span class="tip">A six-year presidential term. Presidents cannot be re-elected.</span></span> (6 years, no re-election)
+    </div>
+    <div class="card">
+      <div class="card-title">Subdivisions</div>
+      31 states + Mexico City (CDMX)
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXECUTIVE ═══════════ -->
+<section class="tab-content" id="executive">
+  <h2>The Executive Branch</h2>
+
+  <div class="card">
+    <div class="card-title">The President</div>
+    <p>The President of Mexico serves as both <strong>head of state</strong> and <strong>head of government</strong>. The president is directly elected by the people via <strong>plurality (first-past-the-post)</strong> for a single <span class="tooltip-wrap"><span class="term">sexenio</span><span class="tip">Six-year presidential term with absolutely no possibility of re-election &mdash; a reaction to Porfirio D&iacute;az's decades-long dictatorship.</span></span> (six-year term) with <strong>no re-election</strong>.</p>
+  </div>
+
+  <h3>Presidential Powers</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Formal (Constitutional) Powers</div>
+      <ul>
+        <li>Commander-in-chief of the military</li>
+        <li>Appoints cabinet members (<em>secretarios</em>)</li>
+        <li>Introduces legislation to Congress</li>
+        <li>Issues regulatory decrees</li>
+        <li>Conducts foreign policy</li>
+        <li>Appoints Supreme Court justices (with Senate approval)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Informal (Meta-constitutional) Powers</div>
+      <ul>
+        <li><span class="tooltip-wrap"><span class="term">Dedazo</span><span class="tip">"The big finger" &mdash; the tradition where the outgoing PRI president personally chose his successor. Ended with democratization.</span></span> &mdash; choosing a successor (historically)</li>
+        <li>Influence over party discipline</li>
+        <li><span class="tooltip-wrap"><span class="term">Camarillas</span><span class="tip">Informal political networks/cliques of personal loyalty that connect patrons to clients across government.</span></span> &mdash; patronage networks</li>
+        <li>Control over state governors (during PRI era)</li>
+        <li>Media influence</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Key Details for the AP Exam</h3>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Why no re-election? <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      The ban on presidential re-election is rooted in the Mexican Revolution (1910-1920). Porfirio D&iacute;az held power for over 30 years, fueling demands for <em>"Sufragio efectivo, no reelecci&oacute;n"</em> ("Effective suffrage, no re-election"). This principle was enshrined in the 1917 Constitution and remains a core feature of Mexican politics.
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      What is the Cabinet? <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      The cabinet consists of <strong>Secretaries of State</strong> (<em>Secretarios de Estado</em>) appointed solely by the president. They do <em>not</em> require legislative confirmation (unlike Supreme Court justices). The cabinet serves at the president's pleasure and can be dismissed at any time. There is no prime minister or equivalent.
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      How has presidential power changed? <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>During PRI dominance (1929-2000), the president was essentially an elected dictator for six years. The end of single-party rule in 2000 (Vicente Fox, PAN) forced presidents to negotiate with Congress, weakening the <em>dedazo</em> and many informal powers.</p>
+      <p style="margin-top:.5rem">Under MORENA and Andr&eacute;s Manuel L&oacute;pez Obrador (AMLO, 2018-2024), some observers noted a re-centralization of executive power, including attempts to weaken independent agencies like the INE.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LEGISLATIVE ═══════════ -->
+<section class="tab-content" id="legislative">
+  <h2>The Legislative Branch</h2>
+  <div class="card">
+    <p>Mexico has a <strong>bicameral Congress</strong> (<em>Congreso de la Uni&oacute;n</em>) made up of two chambers. Both use a <strong>mixed electoral system</strong> combining single-member districts (SMD) with proportional representation (PR).</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title" style="color:var(--green)">Senate (<em>C&aacute;mara de Senadores</em>)</div>
+      <table>
+        <tr><th>Feature</th><th>Detail</th></tr>
+        <tr><td>Total Seats</td><td><strong>128</strong></td></tr>
+        <tr><td>SMD Seats</td><td>64 (2 per state)</td></tr>
+        <tr><td>First-minority</td><td>32 (1 per state, to the runner-up party)</td></tr>
+        <tr><td>PR Seats</td><td>32 (single national list)</td></tr>
+        <tr><td>Term</td><td>6 years</td></tr>
+        <tr><td>Re-election</td><td>Yes, for 1 consecutive term (since 2018 reform)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">Chamber of Deputies (<em>C&aacute;mara de Diputados</em>)</div>
+      <table>
+        <tr><th>Feature</th><th>Detail</th></tr>
+        <tr><td>Total Seats</td><td><strong>500</strong></td></tr>
+        <tr><td>SMD Seats</td><td>300 (single-member districts)</td></tr>
+        <tr><td>PR Seats</td><td>200 (5 regional lists of 40)</td></tr>
+        <tr><td>Term</td><td>3 years</td></tr>
+        <tr><td>Re-election</td><td>Yes, up to 4 consecutive terms (since 2018 reform)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>How the Mixed System Works</h3>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Single-Member Districts (SMD) <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      Voters in each district elect one representative by plurality. This favors larger parties and creates geographic representation. 300 of the 500 deputies and 96 of the 128 senators are chosen through some form of direct district vote.
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Proportional Representation (PR) <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>200 deputy seats and 32 senate seats are allocated proportionally from party lists. This ensures smaller parties gain representation and prevents a single party from completely dominating.</p>
+      <p style="margin-top:.5rem"><strong>AP Exam Tip:</strong> Mexico's mixed system is designed to balance <em>governability</em> (SMD gives majorities) with <em>representation</em> (PR gives voice to smaller parties). An <strong>overrepresentation clause</strong> prevents any party from holding more than 8% above its vote share in the Chamber of Deputies.</p>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      First-Minority Senators <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      A unique feature: in each state, the party that finishes <em>second</em> automatically gets one senate seat. This guarantees the opposition has a voice in every state and prevents total dominance by the majority party.
+    </div>
+  </div>
+
+  <h3>Legislative Powers</h3>
+  <div class="card">
+    <ul>
+      <li>Approve the federal budget (Chamber of Deputies only)</li>
+      <li>Confirm Supreme Court nominees (Senate only)</li>
+      <li>Ratify treaties (Senate only)</li>
+      <li>Amend the Constitution (requires 2/3 majority in both chambers + majority of state legislatures)</li>
+      <li>Override presidential vetoes (2/3 vote)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ JUDICIARY ═══════════ -->
+<section class="tab-content" id="judiciary">
+  <h2>The Judicial Branch</h2>
+
+  <div class="card">
+    <div class="card-title">Supreme Court of Justice of the Nation (<em>SCJN</em>)</div>
+    <p>Mexico's highest court, responsible for constitutional interpretation and <strong>judicial review</strong>.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Structure</div>
+      <ul>
+        <li><strong>11 justices</strong> (<em>ministros</em>)</li>
+        <li>Serve <strong>15-year terms</strong></li>
+        <li>Nominated by the president</li>
+        <li>Confirmed by 2/3 of the Senate</li>
+        <li>Cannot be re-appointed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Key Functions</div>
+      <ul>
+        <li><strong>Constitutional controversies</strong> between branches/levels of gov</li>
+        <li><strong>Actions of unconstitutionality</strong> (abstract review)</li>
+        <li><strong>Amparo</strong> suits (individual rights protection)</li>
+        <li>Resolves disputes between states</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Important Judicial Concepts</h3>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      What is Amparo? <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <span class="term">Amparo</span> is a uniquely Mexican legal tool (now adopted across Latin America). It allows individuals to seek immediate court protection when their constitutional rights are violated by a government act. Think of it as a combination of habeas corpus, judicial review, and an injunction all in one. It's a critical tool for civil liberties.
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Electoral Tribunal (TEPJF) <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      The <strong>Electoral Tribunal of the Federal Judiciary</strong> is the highest authority on electoral disputes. It certifies election results, resolves challenges, and can even annul elections. It operates independently from the SCJN and is crucial to Mexico's democratic legitimacy.
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      2024 Judicial Reform <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>In 2024, MORENA passed a controversial reform to make <strong>all federal judges elected by popular vote</strong>, including Supreme Court justices. Supporters argued it would democratize a corrupt judiciary; critics warned it would politicize the courts and weaken judicial independence.</p>
+      <p style="margin-top:.5rem"><strong>AP Exam Tip:</strong> This reform is a major example of the tension between <em>democratic accountability</em> and <em>judicial independence</em> &mdash; a key comparative theme.</p>
+    </div>
+  </div>
+
+  <h3>Rule of Law Challenges</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Impunity:</strong> Over 90% of crimes go unpunished</li>
+      <li><strong>Corruption:</strong> Historically undermines judicial independence</li>
+      <li><strong>Drug cartels:</strong> Threaten and corrupt judges, especially at state level</li>
+      <li><strong>Military jurisdiction:</strong> Debate over using the military for policing (AMLO's National Guard)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PARTIES & ELECTIONS ═══════════ -->
+<section class="tab-content" id="parties">
+  <h2>Political Parties &amp; Elections</h2>
+
+  <div class="card">
+    <p>Mexico transitioned from a <span class="tooltip-wrap"><span class="term">dominant-party system</span><span class="tip">A system where one party dominates elections for an extended period while other parties exist but rarely win. The PRI controlled Mexico from 1929-2000.</span></span> under the PRI to a competitive <strong>multi-party system</strong>. Three major parties have dominated, though the landscape shifted dramatically with MORENA's rise.</p>
+  </div>
+
+  <h3>Major Parties</h3>
+  <div class="grid-3">
+    <div class="card" style="border-left: 4px solid #b5261e;">
+      <div class="card-title">PRI</div>
+      <p><em>Partido Revolucionario Institucional</em></p>
+      <p style="margin-top:.4rem; font-size:.9rem;">
+        <strong>Ideology:</strong> Centrist / corporatist<br>
+        <strong>Era:</strong> Ruled 1929-2000, again 2012-2018<br>
+        <strong>Key traits:</strong>
+        <span class="tooltip-wrap"><span class="term">Corporatism</span><span class="tip">The PRI incorporated labor, peasant, and "popular" sectors directly into the party structure, giving each sector representation in exchange for loyalty and votes.</span></span>,
+        patron-client networks, state-managed economy (historically)
+      </p>
+    </div>
+    <div class="card" style="border-left: 4px solid #0055a4;">
+      <div class="card-title">PAN</div>
+      <p><em>Partido Acci&oacute;n Nacional</em></p>
+      <p style="margin-top:.4rem; font-size:.9rem;">
+        <strong>Ideology:</strong> Center-right / conservative<br>
+        <strong>Era:</strong> Won presidency 2000 &amp; 2006<br>
+        <strong>Key traits:</strong> Pro-business, Catholic values, free trade, decentralization, first party to break PRI monopoly
+      </p>
+    </div>
+    <div class="card" style="border-left: 4px solid #6e2a3a;">
+      <div class="card-title">MORENA</div>
+      <p><em>Movimiento Regeneraci&oacute;n Nacional</em></p>
+      <p style="margin-top:.4rem; font-size:.9rem;">
+        <strong>Ideology:</strong> Left-populist<br>
+        <strong>Era:</strong> Founded 2014, won 2018 &amp; 2024<br>
+        <strong>Key traits:</strong> Founded by AMLO, anti-corruption platform, social spending, nationalist economic policy
+      </p>
+    </div>
+  </div>
+
+  <h3>Other Parties</h3>
+  <div class="card">
+    <ul>
+      <li><strong>PRD</strong> (Party of the Democratic Revolution) &mdash; center-left, AMLO's former party, now diminished</li>
+      <li><strong>PVEM</strong> (Green Party) &mdash; allied with whoever is in power</li>
+      <li><strong>PT</strong> (Labor Party) &mdash; left, allied with MORENA</li>
+      <li><strong>MC</strong> (Citizens' Movement) &mdash; centrist-liberal, growing</li>
+    </ul>
+  </div>
+
+  <h3>Electoral System &amp; INE</h3>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      National Electoral Institute (INE) <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>The <strong>INE</strong> (formerly IFE) is an <em>independent, autonomous</em> body that administers all federal elections. It was created in 1990 as part of democratic reforms to take election management away from the government (previously, the Interior Ministry ran elections &mdash; a clear conflict of interest).</p>
+      <p style="margin-top:.5rem">Functions: voter registration, distributing public campaign financing, monitoring media access, organizing debates, counting votes, enforcing campaign laws.</p>
+      <p style="margin-top:.5rem"><strong>AP Exam Tip:</strong> The INE is a prime example of an <em>independent institution</em> supporting democratization. Recent threats to its autonomy (especially under MORENA) are an important exam topic.</p>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Democratization Timeline <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <table>
+        <tr><th>Year</th><th>Reform / Event</th></tr>
+        <tr><td>1929</td><td>PRI's predecessor (PNR) founded &mdash; begins 71-year rule</td></tr>
+        <tr><td>1968</td><td>Tlatelolco massacre &mdash; government kills student protesters</td></tr>
+        <tr><td>1977</td><td>Electoral reform adds PR seats, legalizes leftist parties</td></tr>
+        <tr><td>1988</td><td>Contested election; widespread fraud allegations (Salinas vs. C&aacute;rdenas)</td></tr>
+        <tr><td>1990</td><td>IFE (now INE) created as independent electoral body</td></tr>
+        <tr><td>1996</td><td>Major reform: IFE gains full autonomy, public campaign financing</td></tr>
+        <tr><td>2000</td><td>Vicente Fox (PAN) wins &mdash; first non-PRI president in 71 years</td></tr>
+        <tr><td>2018</td><td>AMLO (MORENA) wins in landslide; new dominant party era?</td></tr>
+        <tr><td>2024</td><td>Claudia Sheinbaum (MORENA) becomes first female president; judicial reform passed</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ KEY CONCEPTS ═══════════ -->
+<section class="tab-content" id="concepts">
+  <h2>Key AP Concepts for Mexico</h2>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Corporatism <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>A system where the state integrates major social groups (labor, peasants, the military, business) into the political structure. The PRI perfected <strong>state corporatism</strong> by organizing these groups into party sectors:</p>
+      <ul style="margin-top:.5rem">
+        <li><strong>CTM</strong> (labor unions)</li>
+        <li><strong>CNC</strong> (peasant organizations)</li>
+        <li><strong>CNOP</strong> (popular/middle-class sector)</li>
+      </ul>
+      <p style="margin-top:.5rem">In exchange for loyalty and votes, these groups received government benefits, jobs, and policy concessions. This system weakened civil society independence.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Patron-Client Relationships <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>Informal, hierarchical relationships where a <strong>patron</strong> (powerful person) provides resources or protection to <strong>clients</strong> in exchange for political support. In Mexico, this manifests as:</p>
+      <ul style="margin-top:.5rem">
+        <li><strong>Camarillas</strong> &mdash; political cliques based on personal loyalty</li>
+        <li><strong>Clientelism</strong> &mdash; trading government benefits for votes</li>
+        <li><strong>Dedazo</strong> &mdash; the president "pointing" to his successor</li>
+      </ul>
+      <p style="margin-top:.5rem">These networks persist even after democratization and cut across formal institutional lines.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Rentier State &amp; Oil (PEMEX) <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p><strong>PEMEX</strong> (Petr&oacute;leos Mexicanos) is the state-owned oil company, nationalized in 1938. Oil revenues have historically funded government spending without needing high taxes, creating some <strong>rentier state</strong> characteristics.</p>
+      <p style="margin-top:.5rem">AMLO reversed the 2013-2014 energy reforms (under Pe&ntilde;a Nieto) that had opened oil to private investment, reinforcing state control. PEMEX carries massive debt and is a recurring policy debate topic.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Civil Society &amp; Social Movements <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Zapatistas (EZLN)</strong> &mdash; 1994 indigenous uprising in Chiapas against NAFTA and marginalization</li>
+        <li><strong>Ayotzinapa (2014)</strong> &mdash; 43 students disappeared; became symbol of state corruption &amp; impunity</li>
+        <li><strong>Feminist movements</strong> &mdash; growing protests against femicide and gender violence</li>
+        <li><strong>NGOs &amp; press</strong> &mdash; face threats; Mexico is one of the most dangerous countries for journalists</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Cleavages &amp; Identity Politics <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <ul>
+        <li><strong>Urban vs. Rural</strong> &mdash; Mexico City vs. countryside; north vs. south</li>
+        <li><strong>Class / Economic inequality</strong> &mdash; large informal economy, significant poverty</li>
+        <li><strong>Indigenous peoples</strong> &mdash; ~15% of population; historically marginalized</li>
+        <li><strong>Mestizo identity</strong> &mdash; national identity built on mixed European-Indigenous heritage</li>
+        <li><strong>North-South divide</strong> &mdash; wealthier, more industrialized north vs. poorer south</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-header" onclick="toggleAcc(this)">
+      Legitimacy &amp; Stability <span class="arrow">&#9660;</span>
+    </button>
+    <div class="acc-body">
+      <p>Mexico draws legitimacy from multiple sources:</p>
+      <ul style="margin-top:.5rem">
+        <li><strong>Revolutionary legitimacy</strong> &mdash; the 1917 Constitution and revolutionary ideals</li>
+        <li><strong>Electoral legitimacy</strong> &mdash; increasingly important since 2000 transition</li>
+        <li><strong>Performance legitimacy</strong> &mdash; economic growth and social programs</li>
+      </ul>
+      <p style="margin-top:.5rem"><strong>Challenges:</strong> Drug violence, corruption, inequality, and cartel influence all erode state legitimacy, particularly at the local level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FLASHCARDS ═══════════ -->
+<section class="tab-content" id="flashcards">
+  <h2>Flashcards</h2>
+  <p style="color:#888;margin-bottom:.5rem;">Click the card to flip. Use arrows to navigate.</p>
+
+  <div class="flashcard-container" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="flash-front">
+        <div class="flash-label">TERM</div>
+        <div class="flash-term" id="flash-term"></div>
+      </div>
+      <div class="flash-back" id="flash-def"></div>
+    </div>
+  </div>
+  <div class="flash-counter" id="flash-counter"></div>
+  <div class="flash-nav">
+    <button onclick="prevCard()">&#9664; Prev</button>
+    <button onclick="shuffleCards()">Shuffle</button>
+    <button onclick="nextCard()">Next &#9654;</button>
+  </div>
+</section>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section class="tab-content" id="quiz">
+  <h2>Test Your Knowledge</h2>
+  <p style="color:#888;margin-bottom:1rem;">Answer each question. Your score appears at the bottom.</p>
+  <div id="quiz-container"></div>
+  <div class="score-bar" id="score-bar"></div>
+  <button class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+</section>
+
+<!-- ═══════════ POWER STRUCTURE ═══════════ -->
+<section class="tab-content" id="structure">
+  <h2>Power Structure Diagram</h2>
+  <p style="color:#888;margin-bottom:.5rem;">A visual map of how Mexico's government is organized and connected. Solid lines = direct authority. Dashed gold = checks/appointments. Dashed gray = elections.</p>
+
+  <svg class="structure-svg" viewBox="0 0 1060 900" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ══════════════════════════════════════ -->
+    <!--            ROW 0: CONSTITUTION        -->
+    <!-- ══════════════════════════════════════ -->
+    <rect class="struct-box" x="380" y="15" width="300" height="54" rx="10" fill="#0f3460" stroke="#006847" stroke-width="2.5"/>
+    <text class="struct-label" x="530" y="38" font-size="16" font-weight="700">Constitution of 1917</text>
+    <text class="struct-sublabel" x="530" y="56">Supreme Law of Mexico</text>
+
+    <!-- Lines from Constitution down to 3 branches -->
+    <line class="struct-line" x1="430" y1="69" x2="155" y2="140"/>
+    <line class="struct-line" x1="530" y1="69" x2="530" y2="140"/>
+    <line class="struct-line" x1="630" y1="69" x2="905" y2="140"/>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     ROW 1: THREE BRANCHES (y=140)     -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- EXECUTIVE -->
+    <rect class="struct-box" x="55" y="140" width="200" height="54" rx="10" fill="#16213e" stroke="#006847" stroke-width="2.5"/>
+    <text class="struct-label" x="155" y="163" font-size="15" font-weight="700">Executive Branch</text>
+    <text class="struct-sublabel" x="155" y="181">President of Mexico</text>
+
+    <!-- LEGISLATIVE -->
+    <rect class="struct-box" x="430" y="140" width="200" height="54" rx="10" fill="#16213e" stroke="#d4a843" stroke-width="2.5"/>
+    <text class="struct-label" x="530" y="163" font-size="15" font-weight="700">Legislative Branch</text>
+    <text class="struct-sublabel" x="530" y="181">Bicameral Congress</text>
+
+    <!-- JUDICIAL -->
+    <rect class="struct-box" x="805" y="140" width="200" height="54" rx="10" fill="#16213e" stroke="#CE1126" stroke-width="2.5"/>
+    <text class="struct-label" x="905" y="163" font-size="15" font-weight="700">Judicial Branch</text>
+    <text class="struct-sublabel" x="905" y="181">Courts &amp; Review</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     ROW 2: EXECUTIVE SUB-TREE         -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Lines from President down -->
+    <line class="struct-line" x1="100" y1="194" x2="80" y2="240"/>
+    <line class="struct-line" x1="210" y1="194" x2="230" y2="240"/>
+
+    <!-- Cabinet -->
+    <rect class="struct-box" x="10" y="240" width="140" height="46" rx="8" fill="#16213e" stroke="#006847" stroke-width="1.5"/>
+    <text class="struct-label" x="80" y="260" font-size="13" font-weight="600">Cabinet</text>
+    <text class="struct-sublabel" x="80" y="276">Secretarios de Estado</text>
+
+    <!-- Military -->
+    <rect class="struct-box" x="165" y="240" width="140" height="46" rx="8" fill="#16213e" stroke="#006847" stroke-width="1.5"/>
+    <text class="struct-label" x="235" y="260" font-size="13" font-weight="600">Military</text>
+    <text class="struct-sublabel" x="235" y="276">Commander-in-Chief</text>
+
+    <!-- Cabinet sub-items -->
+    <line class="struct-line" x1="45" y1="286" x2="45" y2="320"/>
+    <line class="struct-line" x1="115" y1="286" x2="115" y2="320"/>
+
+    <rect class="struct-box" x="5" y="320" width="82" height="36" rx="6" fill="#0f3460" stroke="#006847" stroke-width="1"/>
+    <text class="struct-label" x="46" y="342" font-size="10">Secretaries</text>
+
+    <rect class="struct-box" x="97" y="320" width="82" height="36" rx="6" fill="#0f3460" stroke="#006847" stroke-width="1"/>
+    <text class="struct-label" x="138" y="338" font-size="10">Federal</text>
+    <text class="struct-label" x="138" y="350" font-size="10">Agencies</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     ROW 2: LEGISLATIVE SUB-TREE       -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Lines from Congress down -->
+    <line class="struct-line" x1="480" y1="194" x2="430" y2="240"/>
+    <line class="struct-line" x1="580" y1="194" x2="630" y2="240"/>
+
+    <!-- Senate -->
+    <rect class="struct-box" x="345" y="240" width="170" height="50" rx="8" fill="#16213e" stroke="#d4a843" stroke-width="1.5"/>
+    <text class="struct-label" x="430" y="261" font-size="14" font-weight="600">Senate</text>
+    <text class="struct-sublabel" x="430" y="279">128 Members &middot; 6yr terms</text>
+
+    <!-- Chamber of Deputies -->
+    <rect class="struct-box" x="545" y="240" width="170" height="50" rx="8" fill="#16213e" stroke="#d4a843" stroke-width="1.5"/>
+    <text class="struct-label" x="630" y="261" font-size="14" font-weight="600">Chamber of Deputies</text>
+    <text class="struct-sublabel" x="630" y="279">500 Members &middot; 3yr terms</text>
+
+    <!-- Senate breakdown -->
+    <line class="struct-line" x1="390" y1="290" x2="370" y2="325"/>
+    <line class="struct-line" x1="430" y1="290" x2="430" y2="325"/>
+    <line class="struct-line" x1="470" y1="290" x2="490" y2="325"/>
+
+    <rect class="struct-box" x="330" y="325" width="80" height="32" rx="5" fill="#0f3460" stroke="#d4a843" stroke-width="1"/>
+    <text class="struct-label" x="370" y="345" font-size="9">64 SMD</text>
+
+    <rect class="struct-box" x="420" y="325" width="80" height="32" rx="5" fill="#0f3460" stroke="#d4a843" stroke-width="1"/>
+    <text class="struct-label" x="460" y="341" font-size="9">32 First-</text>
+    <text class="struct-label" x="460" y="352" font-size="9">Minority</text>
+
+    <rect class="struct-box" x="330" y="365" width="80" height="32" rx="5" fill="#0f3460" stroke="#d4a843" stroke-width="1"/>
+    <text class="struct-label" x="370" y="385" font-size="9">32 PR</text>
+
+    <!-- Deputies breakdown -->
+    <line class="struct-line" x1="595" y1="290" x2="575" y2="325"/>
+    <line class="struct-line" x1="665" y1="290" x2="685" y2="325"/>
+
+    <rect class="struct-box" x="535" y="325" width="80" height="32" rx="5" fill="#0f3460" stroke="#d4a843" stroke-width="1"/>
+    <text class="struct-label" x="575" y="345" font-size="9">300 SMD</text>
+
+    <rect class="struct-box" x="645" y="325" width="80" height="32" rx="5" fill="#0f3460" stroke="#d4a843" stroke-width="1"/>
+    <text class="struct-label" x="685" y="345" font-size="9">200 PR</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     ROW 2: JUDICIAL SUB-TREE          -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Lines from Judicial down -->
+    <line class="struct-line" x1="865" y1="194" x2="845" y2="240"/>
+    <line class="struct-line" x1="945" y1="194" x2="965" y2="240"/>
+
+    <!-- SCJN -->
+    <rect class="struct-box" x="770" y="240" width="150" height="50" rx="8" fill="#16213e" stroke="#CE1126" stroke-width="1.5"/>
+    <text class="struct-label" x="845" y="261" font-size="13" font-weight="600">SCJN</text>
+    <text class="struct-sublabel" x="845" y="279">11 Justices &middot; 15yr</text>
+
+    <!-- TEPJF -->
+    <rect class="struct-box" x="935" y="240" width="110" height="50" rx="8" fill="#16213e" stroke="#CE1126" stroke-width="1.5"/>
+    <text class="struct-label" x="990" y="261" font-size="12" font-weight="600">TEPJF</text>
+    <text class="struct-sublabel" x="990" y="279">Electoral Tribunal</text>
+
+    <!-- SCJN → Federal Courts -->
+    <line class="struct-line" x1="845" y1="290" x2="845" y2="325"/>
+    <rect class="struct-box" x="770" y="325" width="150" height="40" rx="6" fill="#0f3460" stroke="#CE1126" stroke-width="1"/>
+    <text class="struct-label" x="845" y="343" font-size="11">Federal Courts</text>
+    <text class="struct-sublabel" x="845" y="357">Circuit &amp; District</text>
+
+    <!-- Federal Courts → Amparo -->
+    <line class="struct-line" x1="845" y1="365" x2="845" y2="395"/>
+    <rect class="struct-box" x="775" y="395" width="140" height="32" rx="6" fill="#0f3460" stroke="#CE1126" stroke-width="1"/>
+    <text class="struct-label" x="845" y="415" font-size="11">Amparo Jurisdiction</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     ROW 3: STATE / LOCAL LEVEL        -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Line from President down to Governors -->
+    <line class="struct-line" x1="155" y1="194" x2="155" y2="445" stroke="#006847" stroke-width="1.5"/>
+
+    <rect class="struct-box" x="70" y="445" width="170" height="46" rx="8" fill="#16213e" stroke="#888" stroke-width="1.5"/>
+    <text class="struct-label" x="155" y="465" font-size="13" font-weight="600">31 State Governors</text>
+    <text class="struct-sublabel" x="155" y="481">+ CDMX Head of Gov</text>
+
+    <!-- Governors → State Legislatures / Municipal -->
+    <line class="struct-line" x1="115" y1="491" x2="75" y2="530"/>
+    <line class="struct-line" x1="195" y1="491" x2="235" y2="530"/>
+
+    <rect class="struct-box" x="10" y="530" width="130" height="36" rx="6" fill="#0f3460" stroke="#888" stroke-width="1"/>
+    <text class="struct-label" x="75" y="552" font-size="11">State Legislatures</text>
+
+    <rect class="struct-box" x="170" y="530" width="130" height="36" rx="6" fill="#0f3460" stroke="#888" stroke-width="1"/>
+    <text class="struct-label" x="235" y="552" font-size="11">Municipal Govts</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     INE — INDEPENDENT (top-right)     -->
+    <!-- ══════════════════════════════════════ -->
+    <rect class="struct-box" x="30" y="15" width="170" height="46" rx="8" fill="#16213e" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text class="struct-label" x="115" y="35" font-size="13" font-weight="600">INE</text>
+    <text class="struct-sublabel" x="115" y="51">Independent Electoral Body</text>
+
+    <!-- dashed link from Constitution to INE -->
+    <line x1="380" y1="35" x2="200" y2="35" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     CHECKS & BALANCES (below main)    -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Background panel for checks section -->
+    <rect x="335" y="450" width="390" height="145" rx="10" fill="rgba(15,52,96,.3)" stroke="#334" stroke-width="1"/>
+    <text class="struct-label" x="530" y="472" font-size="13" font-weight="700" fill="#d4a843">Checks &amp; Balances</text>
+
+    <!-- Check 1: President nominates justices -->
+    <line x1="350" y1="492" x2="390" y2="492" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="398" y="496">President nominates SCJN justices</text>
+
+    <!-- Check 2: Senate confirms -->
+    <line x1="350" y1="514" x2="390" y2="514" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="398" y="518">Senate confirms justices (2/3 vote)</text>
+
+    <!-- Check 3: Veto override -->
+    <line x1="350" y1="536" x2="390" y2="536" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="398" y="540">Congress overrides presidential veto (2/3)</text>
+
+    <!-- Check 4: Judicial review -->
+    <line x1="350" y1="558" x2="390" y2="558" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="398" y="562">SCJN reviews laws for constitutionality</text>
+
+    <!-- Check 5: Budget -->
+    <line x1="350" y1="580" x2="390" y2="580" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="398" y="584">Chamber of Deputies approves budget</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     CROSS-BRANCH ARROWS (curved)      -->
+    <!-- ══════════════════════════════════════ -->
+
+    <!-- Executive ↔ Legislative -->
+    <path d="M 255 167 Q 340 115 430 167" fill="none" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="342" y="122" text-anchor="middle">Veto / Override</text>
+
+    <!-- Executive → Judicial (nominates) -->
+    <path d="M 255 155 Q 530 80 805 155" fill="none" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="530" y="95" text-anchor="middle">Nominates Justices</text>
+
+    <!-- Legislative → Judicial (confirms) -->
+    <path d="M 630 155 Q 718 115 805 160" fill="none" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="718" y="122" text-anchor="middle">Confirms</text>
+
+    <!-- Judicial → Both (review) - arrow going left -->
+    <path d="M 805 185 Q 530 220 255 185" fill="none" stroke="#CE1126" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-sublabel" x="530" y="218" font-size="10" fill="#CE1126">Judicial Review</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     THE PEOPLE (bottom)               -->
+    <!-- ══════════════════════════════════════ -->
+    <rect class="struct-box" x="330" y="650" width="400" height="52" rx="10" fill="#0f3460" stroke="#006847" stroke-width="2.5"/>
+    <text class="struct-label" x="530" y="673" font-size="16" font-weight="700">The People of Mexico</text>
+    <text class="struct-sublabel" x="530" y="691">Source of Sovereignty &middot; Direct Elections</text>
+
+    <!-- People → President -->
+    <line x1="410" y1="650" x2="155" y2="194" stroke="#006847" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <rect x="215" y="420" width="95" height="18" rx="4" fill="#1a1a2e"/>
+    <text class="struct-legend" x="263" y="432" text-anchor="middle" fill="#006847">Elect President</text>
+
+    <!-- People → Congress -->
+    <line x1="530" y1="650" x2="530" y2="194" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <rect x="537" y="625" width="95" height="18" rx="4" fill="#1a1a2e"/>
+    <text class="struct-legend" x="585" y="637" text-anchor="middle" fill="#d4a843">Elect Congress</text>
+
+    <!-- People → Governors -->
+    <line x1="390" y1="650" x2="200" y2="491" stroke="#888" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <rect x="250" y="575" width="105" height="18" rx="4" fill="#1a1a2e"/>
+    <text class="struct-legend" x="303" y="587" text-anchor="middle" fill="#888">Elect Governors</text>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--     LEGEND (bottom-left)              -->
+    <!-- ══════════════════════════════════════ -->
+    <rect x="20" y="730" width="280" height="110" rx="8" fill="#0f3460" stroke="#334" stroke-width="1"/>
+    <text class="struct-label" x="160" y="752" font-size="13" font-weight="700" fill="#fff">Legend</text>
+
+    <line x1="35" y1="772" x2="75" y2="772" stroke="#006847" stroke-width="2.5"/>
+    <text class="struct-legend" x="82" y="776" font-size="12">Direct authority / hierarchy</text>
+
+    <line x1="35" y1="796" x2="75" y2="796" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text class="struct-legend" x="82" y="800" font-size="12">Checks / appointments / influence</text>
+
+    <line x1="35" y1="820" x2="75" y2="820" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text class="struct-legend" x="82" y="824" font-size="12">Elections / independent body</text>
+
+  </svg>
+</section>
+
+<!-- ═══════════ POPUPS ═══════════ -->
+<div class="overlay" id="overlay" onclick="closePopup(event)">
+  <div class="popup" id="popup">
+    <button class="popup-close" onclick="document.getElementById('overlay').classList.remove('show')">&times;</button>
+    <div id="popup-content"></div>
+  </div>
+</div>
+
+<footer>
+  AP Comparative Government &amp; Politics &mdash; Mexico Study Guide &middot; For educational purposes
+</footer>
+
+<script>
+// ── Tab Switching ──
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Accordion ──
+function toggleAcc(el) {
+  const body = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// ── Popups ──
+const popupData = {
+  constitution: {
+    title: 'Constitution of 1917',
+    body: `<p>Written during the Mexican Revolution, it is one of the most progressive constitutions of its era. Key features:</p>
+    <ul style="margin-top:.5rem">
+      <li><strong>Article 3:</strong> Free, secular public education</li>
+      <li><strong>Article 27:</strong> State ownership of land and subsoil resources (basis for PEMEX)</li>
+      <li><strong>Article 123:</strong> Extensive labor rights (8-hour day, minimum wage, right to strike)</li>
+      <li><strong>Article 130:</strong> Strict separation of church and state (clergy cannot vote or hold office)</li>
+    </ul>
+    <p style="margin-top:.5rem">It has been amended hundreds of times but remains the foundational legal document.</p>`
+  },
+  exec: {
+    title: 'Executive Branch',
+    body: `<p>The President is both head of state and head of government, elected for a single 6-year term (sexenio) with no re-election. The president appoints the cabinet unilaterally and has significant legislative initiative powers.</p>
+    <p style="margin-top:.5rem">During PRI rule (1929-2000), the presidency was the most powerful office in the system. Democratization has introduced checks, but the executive remains dominant.</p>`
+  },
+  legis: {
+    title: 'Legislative Branch',
+    body: `<p><strong>Senate:</strong> 128 members (64 SMD + 32 first-minority + 32 PR), 6-year terms.</p>
+    <p><strong>Chamber of Deputies:</strong> 500 members (300 SMD + 200 PR), 3-year terms.</p>
+    <p style="margin-top:.5rem">The mixed system balances governability with representation. An overrepresentation clause prevents any party from holding more than 8% above its national vote share in the Chamber.</p>`
+  },
+  jud: {
+    title: 'Judicial Branch',
+    body: `<p>The Supreme Court (SCJN) has 11 justices serving 15-year terms. It has the power of judicial review through constitutional controversies, actions of unconstitutionality, and amparo suits.</p>
+    <p style="margin-top:.5rem">The 2024 reform mandated popular election of all federal judges — a major, controversial change to judicial independence.</p>`
+  },
+  states: {
+    title: 'Federal System',
+    body: `<p>Mexico has <strong>31 states</strong> plus <strong>Mexico City (CDMX)</strong>, which has special autonomous status. Each state has its own governor, legislature, and constitution.</p>
+    <p style="margin-top:.5rem">In practice, Mexican federalism has historically been quite centralized. The federal government controls most revenue and spending. Democratization has gradually empowered state and local governments.</p>`
+  },
+  ine: {
+    title: 'INE (National Electoral Institute)',
+    body: `<p>An independent, autonomous body that runs all federal elections. Created in 1990 (as IFE) to prevent government manipulation of elections.</p>
+    <ul style="margin-top:.5rem">
+      <li>Issues voter ID cards (used as primary national ID)</li>
+      <li>Distributes public campaign financing</li>
+      <li>Monitors media access and campaign spending</li>
+      <li>Organizes and counts votes</li>
+    </ul>
+    <p style="margin-top:.5rem">Its independence has been challenged by MORENA, which proposed budget cuts and restructuring — a key AP exam topic about institutional autonomy.</p>`
+  }
+};
+
+function showPopup(key) {
+  const d = popupData[key];
+  document.getElementById('popup-content').innerHTML = `<h3>${d.title}</h3>${d.body}`;
+  document.getElementById('overlay').classList.add('show');
+}
+function closePopup(e) {
+  if (e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('show');
+  }
+}
+
+// ── Flashcards ──
+const flashcards = [
+  { term: 'Sexenio', def: 'The six-year presidential term in Mexico. Presidents cannot be re-elected — a principle rooted in the Revolution\'s opposition to Porfirio Díaz\'s long dictatorship.' },
+  { term: 'Dedazo', def: '"The big finger." The informal practice where the outgoing PRI president personally selected his successor. This practice ended with democratization in 2000.' },
+  { term: 'Camarillas', def: 'Informal networks of political loyalty connecting patrons to clients. Members advance together through the system. A key feature of Mexican political culture.' },
+  { term: 'Corporatism', def: 'A system where the state incorporates major social groups (labor, peasants, business) into the political structure. The PRI used state corporatism to maintain control.' },
+  { term: 'Amparo', def: 'A uniquely Mexican legal tool that allows individuals to seek immediate court protection when their constitutional rights are violated by a government act.' },
+  { term: 'INE', def: 'National Electoral Institute — the independent body that administers federal elections. Created in 1990 to prevent government control of elections.' },
+  { term: 'Proportional Representation', def: 'An electoral method where seats are allocated based on vote share. Mexico uses 200 PR seats in the Chamber of Deputies and 32 in the Senate.' },
+  { term: 'Constitution of 1917', def: 'Mexico\'s current constitution, written during the Revolution. Notable for progressive labor rights (Art. 123), state ownership of resources (Art. 27), and secular education (Art. 3).' },
+  { term: 'PEMEX', def: 'Petróleos Mexicanos — the state-owned oil company, nationalized in 1938. A symbol of economic sovereignty and source of government revenue.' },
+  { term: 'PRI', def: 'Partido Revolucionario Institucional — dominated Mexican politics from 1929-2000. Known for corporatism, clientelism, and authoritarian tendencies within a nominally democratic system.' },
+  { term: 'PAN', def: 'Partido Acción Nacional — center-right party that broke PRI dominance in 2000 when Vicente Fox won the presidency. Pro-business, Catholic values.' },
+  { term: 'MORENA', def: 'Movimiento Regeneración Nacional — left-populist party founded by AMLO in 2014. Won the presidency in 2018 and 2024. Focus on anti-corruption and social programs.' },
+  { term: 'Mestizo', def: 'A person of mixed European and Indigenous ancestry. Mestizo identity is central to Mexican national identity, though it can marginalize indigenous cultures.' },
+  { term: 'Clientelism', def: 'The exchange of goods and services for political support. In Mexico, this includes trading government benefits (social programs, jobs) for votes and loyalty.' },
+  { term: 'Overrepresentation Clause', def: 'A rule preventing any party from holding more than 8% above its national vote share in the Chamber of Deputies. Ensures proportionality in a mixed system.' },
+  { term: 'TEPJF', def: 'Electoral Tribunal of the Federal Judiciary — the highest authority for resolving electoral disputes. Can certify or annul election results.' },
+  { term: 'First-Minority Senators', def: 'In each Mexican state, the party finishing second automatically receives one Senate seat, guaranteeing opposition representation in every state.' },
+  { term: 'Zapatistas (EZLN)', def: 'Indigenous rebel movement that launched an uprising in Chiapas on January 1, 1994 (the day NAFTA took effect), protesting marginalization and neoliberal policies.' },
+];
+
+let currentCard = 0;
+function renderCard() {
+  document.getElementById('flash-term').textContent = flashcards[currentCard].term;
+  document.getElementById('flash-def').textContent = flashcards[currentCard].def;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('flash-counter').textContent = `${currentCard + 1} / ${flashcards.length}`;
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { currentCard = (currentCard + 1) % flashcards.length; renderCard(); }
+function prevCard() { currentCard = (currentCard - 1 + flashcards.length) % flashcards.length; renderCard(); }
+function shuffleCards() {
+  for (let i = flashcards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+  }
+  currentCard = 0;
+  renderCard();
+}
+renderCard();
+
+// ── Quiz ──
+const quizData = [
+  {
+    q: 'How long is a Mexican presidential term?',
+    opts: ['4 years', '5 years', '6 years', '7 years'],
+    ans: 2,
+    exp: 'The Mexican president serves a single six-year term called a "sexenio." Re-election is constitutionally prohibited.'
+  },
+  {
+    q: 'How many members are in the Chamber of Deputies?',
+    opts: ['128', '300', '435', '500'],
+    ans: 3,
+    exp: 'The Chamber has 500 members: 300 from single-member districts and 200 from proportional representation.'
+  },
+  {
+    q: 'Which party ruled Mexico from 1929 to 2000?',
+    opts: ['PAN', 'PRD', 'PRI', 'MORENA'],
+    ans: 2,
+    exp: 'The PRI (Partido Revolucionario Institucional) dominated Mexican politics for 71 years until Vicente Fox (PAN) won in 2000.'
+  },
+  {
+    q: 'What is the "dedazo"?',
+    opts: [
+      'The president\'s veto power',
+      'The tradition of the president choosing his successor',
+      'A type of judicial review',
+      'The process of amending the constitution'
+    ],
+    ans: 1,
+    exp: 'The "dedazo" (big finger) was the informal practice where the outgoing PRI president personally selected his successor.'
+  },
+  {
+    q: 'What does "amparo" refer to in Mexico?',
+    opts: [
+      'A type of tax',
+      'A court order protecting individual constitutional rights',
+      'The presidential cabinet',
+      'A state governor'
+    ],
+    ans: 1,
+    exp: 'Amparo is a legal tool allowing individuals to seek court protection when their constitutional rights are violated by government action.'
+  },
+  {
+    q: 'How many justices sit on Mexico\'s Supreme Court (SCJN)?',
+    opts: ['9', '11', '15', '21'],
+    ans: 1,
+    exp: 'The SCJN has 11 justices (ministros) who serve 15-year terms and are nominated by the president with Senate confirmation.'
+  },
+  {
+    q: 'What does INE stand for?',
+    opts: [
+      'Instituto Nacional de Educación',
+      'Instituto Nacional Electoral',
+      'Instituto Nacional Económico',
+      'Instituto Nacional de Estadística'
+    ],
+    ans: 1,
+    exp: 'INE (Instituto Nacional Electoral / National Electoral Institute) is the independent body that administers federal elections in Mexico.'
+  },
+  {
+    q: 'Which article of the 1917 Constitution established state ownership of subsoil resources?',
+    opts: ['Article 3', 'Article 27', 'Article 123', 'Article 130'],
+    ans: 1,
+    exp: 'Article 27 establishes state ownership of land and subsoil resources, providing the legal basis for oil nationalization and PEMEX.'
+  },
+  {
+    q: 'What is "corporatism" in the context of Mexican politics?',
+    opts: [
+      'Corporate lobbying of politicians',
+      'The state integrating social groups into the political structure',
+      'Privatization of state companies',
+      'A type of electoral fraud'
+    ],
+    ans: 1,
+    exp: 'Corporatism is a system where the state incorporates major social groups (labor, peasants, business) directly into the party/government structure.'
+  },
+  {
+    q: 'What is a "first-minority" senator?',
+    opts: [
+      'A senator representing ethnic minorities',
+      'The youngest senator in the chamber',
+      'A senate seat given to the runner-up party in each state',
+      'A senator from the smallest party'
+    ],
+    ans: 2,
+    exp: 'In each state, the party finishing second automatically receives one Senate seat, guaranteeing opposition representation.'
+  },
+  {
+    q: 'Who was the first non-PRI president in 71 years?',
+    opts: ['AMLO', 'Claudia Sheinbaum', 'Vicente Fox', 'Carlos Salinas'],
+    ans: 2,
+    exp: 'Vicente Fox of PAN won the 2000 presidential election, ending 71 years of PRI dominance — a landmark moment in Mexican democratization.'
+  },
+  {
+    q: 'What is the overrepresentation clause in the Chamber of Deputies?',
+    opts: [
+      'No party can win more than 300 seats',
+      'No party can hold more than 8% above its national vote share',
+      'Small parties must win at least 5% to enter',
+      'The president\'s party always gets bonus seats'
+    ],
+    ans: 1,
+    exp: 'The overrepresentation clause prevents any party from holding more than 8 percentage points above its national vote share in the Chamber of Deputies.'
+  },
+  {
+    q: 'Which of the following is NOT a sector of PRI corporatism?',
+    opts: ['CTM (labor)', 'CNC (peasants)', 'Military', 'CNOP (popular sector)'],
+    ans: 2,
+    exp: 'The PRI organized three sectors: labor (CTM), peasants (CNC), and popular/middle-class (CNOP). The military was deliberately kept separate from party politics.'
+  },
+  {
+    q: 'What major change did the 2024 judicial reform introduce?',
+    opts: [
+      'Abolished the Supreme Court',
+      'Made all federal judges elected by popular vote',
+      'Increased Supreme Court justices to 15',
+      'Gave the president power to remove judges'
+    ],
+    ans: 1,
+    exp: 'The 2024 reform mandated popular election of all federal judges, including Supreme Court justices — a controversial move critics say threatens judicial independence.'
+  },
+  {
+    q: 'What party did AMLO found?',
+    opts: ['PRI', 'PAN', 'PRD', 'MORENA'],
+    ans: 3,
+    exp: 'Andrés Manuel López Obrador founded MORENA (Movimiento Regeneración Nacional) in 2014 after leaving the PRD. MORENA won the presidency in 2018 and 2024.'
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  score = 0;
+  answered = 0;
+  updateScore();
+
+  quizData.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `<p>${qi + 1}. ${q.q}</p>`;
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleAnswer(qi, oi, div));
+      div.appendChild(btn);
+    });
+    const expDiv = document.createElement('div');
+    expDiv.className = 'quiz-explanation';
+    expDiv.textContent = q.exp;
+    div.appendChild(expDiv);
+    container.appendChild(div);
+  });
+}
+
+function handleAnswer(qi, oi, div) {
+  const buttons = div.querySelectorAll('.quiz-option');
+  if (buttons[0].disabled) return;
+
+  answered++;
+  const correct = quizData[qi].ans;
+  const expDiv = div.querySelector('.quiz-explanation');
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    if (i === oi && oi !== correct) btn.classList.add('wrong');
+  });
+
+  if (oi === correct) {
+    score++;
+    expDiv.classList.add('right');
+  } else {
+    expDiv.classList.add('wrong-exp');
+  }
+  expDiv.classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-bar').textContent =
+    answered > 0 ? `Score: ${score} / ${answered} (${Math.round(score/answered*100)}%)` : '';
+}
+
+function resetQuiz() { buildQuiz(); }
+buildQuiz();
+</script>
+
+</body>
+</html>
